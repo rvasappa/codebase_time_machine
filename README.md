@@ -79,7 +79,7 @@ MAX_REPO_SIZE_MB=500
 
 ## Usage
 
-1. Open http://localhost:3000 in your browser
+1. Open http://localhost:3001 in your browser
 2. Enter a Git repository URL
 3. Wait for initial analysis to complete
 4. Explore the codebase evolution through:
