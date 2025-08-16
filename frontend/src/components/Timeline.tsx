@@ -75,10 +75,10 @@ export const Timeline: React.FC<Props> = ({ repositoryId, onCommitSelect }) => {
   }
 
   return (
-    <div className="bg-white/10 backdrop-blur-lg rounded-xl p-6">
+    <div className="bg-gradient-to-br from-slate-900/90 to-purple-900/30 backdrop-blur-xl rounded-2xl p-8 border border-purple-500/20 shadow-2xl">
       <div className="flex items-center justify-between mb-6">
-        <h3 className="text-xl font-bold text-white">Repository Timeline</h3>
-        <div className="text-sm text-gray-400">
+        <h3 className="text-2xl font-bold bg-gradient-to-r from-white to-purple-200 bg-clip-text text-transparent">⏱️ Repository Timeline</h3>
+        <div className="text-sm text-purple-300">
           {commits.length} commits • Use arrow keys to navigate
         </div>
       </div>

@@ -8,8 +8,19 @@ import { AppError } from '../middleware/errorHandler';
 
 const router = Router();
 const gitAnalyzer = new GitAnalyzer();
-const semanticAnalyzer = new SemanticAnalyzer();
+let semanticAnalyzer: SemanticAnalyzer | null = null;
 const graphService = new GraphService();
+
+const getSemanticAnalyzer = () => {
+  if (!semanticAnalyzer) {
+    try {
+      semanticAnalyzer = new SemanticAnalyzer();
+    } catch (error) {
+      console.warn('Semantic analyzer not available - Anthropic API key may not be configured');
+    }
+  }
+  return semanticAnalyzer;
+};
 
 router.post('/:repoId/analyze', async (req: Request, res: Response, next: NextFunction) => {
   try {
@@ -41,7 +52,11 @@ async function analyzeRepositoryAsync(repository: any) {
     for (const commit of commits) {
       const diff = await gitAnalyzer.getCommitDetails(commit.hash);
       
-      const analysis = await semanticAnalyzer.analyzeCommit(
+      const analyzer = getSemanticAnalyzer();
+      if (!analyzer) {
+        continue;
+      }
+      const analysis = await analyzer.analyzeCommit(
         diff.diff || '',
         commit.message,
         commit.files?.map(f => f.path) || []
@@ -94,7 +109,11 @@ router.get('/:repoId/commit/:hash', async (req: Request, res: Response, next: Ne
     await gitAnalyzer.cloneRepository(repository.url);
     const commit = await gitAnalyzer.getCommitDetails(req.params.hash);
     
-    const analysis = await semanticAnalyzer.analyzeCommit(
+    const analyzer = getSemanticAnalyzer();
+    if (!analyzer) {
+      return res.status(503).json({ error: 'Semantic analysis not available' });
+    }
+    const analysis = await analyzer.analyzeCommit(
       commit.diff || '',
       commit.message,
       commit.files?.map(f => f.path) || []
@@ -139,7 +158,11 @@ router.get('/:repoId/patterns', async (req: Request, res: Response, next: NextFu
     const sampleCode = new Map<string, string>();
     // Get sample files (simplified for demo)
     
-    const patterns = await semanticAnalyzer.identifyArchitecturalPatterns(fileTree, sampleCode);
+    const analyzer = getSemanticAnalyzer();
+    if (!analyzer) {
+      return res.json([]);
+    }
+    const patterns = await analyzer.identifyArchitecturalPatterns(fileTree, sampleCode);
     
     await AnalysisCache.create({
       repositoryId: repository._id,
@@ -164,7 +187,11 @@ router.get('/:repoId/insights', async (req: Request, res: Response, next: NextFu
       throw new AppError('Repository not found', 404);
     }
     
-    const insights = await semanticAnalyzer.generateInsights(repository);
+    const analyzer = getSemanticAnalyzer();
+    if (!analyzer) {
+      return res.json({ trends: [], recommendations: [], risks: [] });
+    }
+    const insights = await analyzer.generateInsights(repository);
     
     res.json(insights);
   } catch (error) {

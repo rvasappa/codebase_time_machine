@@ -6,8 +6,19 @@ import AnalysisCache from '../models/AnalysisCache';
 import { AppError } from '../middleware/errorHandler';
 
 const router = Router();
-const semanticAnalyzer = new SemanticAnalyzer();
+let semanticAnalyzer: SemanticAnalyzer | null = null;
 const gitAnalyzer = new GitAnalyzer();
+
+const getSemanticAnalyzer = () => {
+  if (!semanticAnalyzer) {
+    try {
+      semanticAnalyzer = new SemanticAnalyzer();
+    } catch (error) {
+      console.warn('Semantic analyzer not available - Anthropic API key may not be configured');
+    }
+  }
+  return semanticAnalyzer;
+};
 
 router.post('/:repoId/ask', async (req: Request, res: Response, next: NextFunction) => {
   try {
@@ -36,7 +47,11 @@ router.post('/:repoId/ask', async (req: Request, res: Response, next: NextFuncti
     await gitAnalyzer.cloneRepository(repository.url);
     const commits = await gitAnalyzer.getCommitHistory(50);
     
-    const answer = await semanticAnalyzer.answerQuestion(question, {
+    const analyzer = getSemanticAnalyzer();
+    if (!analyzer) {
+      return res.status(503).json({ answer: 'Semantic analysis not available - please configure Anthropic API key' });
+    }
+    const answer = await analyzer.answerQuestion(question, {
       commits,
     });
     

@@ -127,7 +127,7 @@ export const CommitGraph3D: React.FC<Props> = ({ data, onNodeClick }) => {
   }, []);
 
   return (
-    <div className="bg-black/50 backdrop-blur-lg rounded-xl overflow-hidden" style={{ height: '600px' }}>
+    <div className="bg-gradient-to-br from-slate-900/90 to-purple-900/30 backdrop-blur-xl rounded-2xl overflow-hidden border border-purple-500/20 shadow-2xl shadow-purple-500/10" style={{ height: '600px' }}>
       <ForceGraph3D
         ref={fgRef}
         graphData={graphData}

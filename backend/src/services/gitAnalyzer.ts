@@ -35,7 +35,7 @@ export interface RepositoryInfo {
 
 export class GitAnalyzer {
   private git: SimpleGit;
-  private repoPath: string;
+  private repoPath: string = '';
   private cloneDir: string;
 
   constructor() {
@@ -137,6 +137,7 @@ export class GitAnalyzer {
             files: 0,
           },
           files: [],
+          diff: '',
         };
         
         const diffSummary = await this.git.diffSummary([`${commit.hash}^`, commit.hash]).catch(() => null);
@@ -150,9 +151,9 @@ export class GitAnalyzer {
           
           commitInfo.files = diffSummary.files.map(file => ({
             path: file.file,
-            additions: file.insertions,
-            deletions: file.deletions,
-            changes: file.insertions + file.deletions,
+            additions: 'insertions' in file ? file.insertions : 0,
+            deletions: 'deletions' in file ? file.deletions : 0,
+            changes: ('insertions' in file ? file.insertions : 0) + ('deletions' in file ? file.deletions : 0),
             type: this.getFileChangeType(file),
           }));
         }
@@ -189,9 +190,9 @@ export class GitAnalyzer {
         },
         files: diffSummary.files.map(file => ({
           path: file.file,
-          additions: file.insertions,
-          deletions: file.deletions,
-          changes: file.insertions + file.deletions,
+          additions: 'insertions' in file ? file.insertions : 0,
+          deletions: 'deletions' in file ? file.deletions : 0,
+          changes: ('insertions' in file ? file.insertions : 0) + ('deletions' in file ? file.deletions : 0),
           type: this.getFileChangeType(file),
         })),
       };
@@ -341,8 +342,10 @@ export class GitAnalyzer {
 
   private getFileChangeType(file: any): 'added' | 'deleted' | 'modified' | 'renamed' {
     if (file.binary) return 'modified';
-    if (file.insertions > 0 && file.deletions === 0 && !file.before) return 'added';
-    if (file.deletions > 0 && file.insertions === 0 && !file.after) return 'deleted';
+    const insertions = 'insertions' in file ? file.insertions : 0;
+    const deletions = 'deletions' in file ? file.deletions : 0;
+    if (insertions > 0 && deletions === 0 && !file.before) return 'added';
+    if (deletions > 0 && insertions === 0 && !file.after) return 'deleted';
     if (file.before !== file.after) return 'renamed';
     return 'modified';
   }

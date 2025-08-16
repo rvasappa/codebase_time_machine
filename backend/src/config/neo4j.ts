@@ -20,8 +20,8 @@ export const connectNeo4j = async (): Promise<void> => {
     
     await initializeSchema();
   } catch (error) {
-    logger.error('Neo4j connection failed:', error);
-    throw error;
+    logger.warn('Neo4j connection failed - graph features will be disabled:', error);
+    // Don't throw - allow app to run without Neo4j
   }
 };
 

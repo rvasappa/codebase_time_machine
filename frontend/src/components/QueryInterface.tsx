@@ -35,15 +35,15 @@ export const QueryInterface: React.FC<Props> = ({ repositoryId }) => {
   ];
 
   return (
-    <div className="bg-white/10 backdrop-blur-lg rounded-xl p-6">
-      <h3 className="text-xl font-bold text-white mb-4">Ask About the Codebase</h3>
+    <div className="bg-gradient-to-br from-purple-900/40 to-pink-900/40 backdrop-blur-xl rounded-2xl p-6 border border-purple-500/20 shadow-xl">
+      <h3 className="text-xl font-bold bg-gradient-to-r from-white to-purple-200 bg-clip-text text-transparent mb-4">🤔 Ask About the Codebase</h3>
       
       <form onSubmit={handleSubmit} className="space-y-4">
         <textarea
           value={question}
           onChange={(e) => setQuestion(e.target.value)}
           placeholder="Ask a question about the codebase evolution..."
-          className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
+          className="w-full px-4 py-3 bg-black/30 border-2 border-purple-500/30 rounded-xl text-white placeholder-purple-300/50 focus:outline-none focus:ring-2 focus:ring-purple-400 focus:border-purple-400 transition-all resize-none"
           rows={3}
           disabled={loading}
         />
@@ -51,20 +51,20 @@ export const QueryInterface: React.FC<Props> = ({ repositoryId }) => {
         <button
           type="submit"
           disabled={loading || !question.trim()}
-          className="w-full py-2 px-4 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed transition"
+          className="w-full py-3 px-4 bg-gradient-to-r from-purple-600 to-pink-600 text-white font-bold rounded-xl hover:from-purple-700 hover:to-pink-700 focus:outline-none focus:ring-2 focus:ring-purple-500/50 disabled:opacity-50 disabled:cursor-not-allowed transition-all transform hover:scale-[1.02] shadow-lg shadow-purple-500/20"
         >
           {loading ? 'Analyzing...' : 'Ask Question'}
         </button>
       </form>
 
       <div className="mt-4">
-        <p className="text-xs text-gray-400 mb-2">Sample questions:</p>
+        <p className="text-xs text-purple-300 mb-2">💡 Sample questions:</p>
         <div className="flex flex-wrap gap-2">
           {sampleQuestions.map((q, index) => (
             <button
               key={index}
               onClick={() => setQuestion(q)}
-              className="text-xs px-2 py-1 bg-white/5 text-gray-300 rounded hover:bg-white/10 transition"
+              className="text-xs px-3 py-1.5 bg-purple-900/30 text-purple-200 rounded-lg hover:bg-purple-800/40 transition-all border border-purple-500/20"
             >
               {q}
             </button>
