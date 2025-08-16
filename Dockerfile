@@ -40,6 +40,6 @@ RUN mkdir -p /app/repositories /app/logs
 # Set environment to production
 ENV NODE_ENV=production
 
-EXPOSE 5000
+EXPOSE 5001
 
 CMD ["npm", "start", "--prefix", "backend"]

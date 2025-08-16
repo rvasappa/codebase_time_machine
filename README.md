@@ -58,7 +58,7 @@ npm run dev
 Create a `backend/.env` file with:
 
 ```env
-PORT=5000
+PORT=5001
 NODE_ENV=development
 
 # MongoDB
@@ -107,7 +107,7 @@ MAX_REPO_SIZE_MB=500
 
 ```bash
 docker build -t codebase-time-machine .
-docker run -p 5000:5000 --env-file backend/.env codebase-time-machine
+docker run -p 5001:5001 --env-file backend/.env codebase-time-machine
 ```
 
 ## Contributing
