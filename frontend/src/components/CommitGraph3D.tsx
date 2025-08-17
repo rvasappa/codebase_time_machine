@@ -11,25 +11,6 @@ interface Props {
 export const CommitGraph3D: React.FC<Props> = ({ data, onNodeClick }) => {
   const fgRef = useRef<any>();
 
-  const graphData = useMemo(() => {
-    const nodeMap = new Map(data.nodes.map(n => [n.id, n]));
-    
-    return {
-      nodes: data.nodes.map(node => ({
-        ...node,
-        color: getNodeColor(node),
-        val: getNodeSize(node),
-      })),
-      links: data.edges.map(edge => ({
-        source: edge.source,
-        target: edge.target,
-        color: getEdgeColor(edge.type),
-        curvature: edge.type === 'parent_of' ? 0.3 : 0,
-        particles: edge.type === 'changed' ? 2 : 0,
-      })),
-    };
-  }, [data]);
-
   const getNodeColor = (node: GraphNode): string => {
     switch (node.type) {
       case 'commit':
@@ -74,6 +55,25 @@ export const CommitGraph3D: React.FC<Props> = ({ data, onNodeClick }) => {
         return '#6B7280';
     }
   };
+
+  const graphData = useMemo(() => {
+    const nodeMap = new Map(data.nodes.map(n => [n.id, n]));
+    
+    return {
+      nodes: data.nodes.map(node => ({
+        ...node,
+        color: getNodeColor(node),
+        val: getNodeSize(node),
+      })),
+      links: data.edges.map(edge => ({
+        source: edge.source,
+        target: edge.target,
+        color: getEdgeColor(edge.type),
+        curvature: edge.type === 'parent_of' ? 0.3 : 0,
+        particles: edge.type === 'changed' ? 2 : 0,
+      })),
+    };
+  }, [data]);
 
   const handleNodeClick = useCallback((node: any) => {
     if (onNodeClick && node.type === 'commit') {
@@ -127,7 +127,7 @@ export const CommitGraph3D: React.FC<Props> = ({ data, onNodeClick }) => {
   }, []);
 
   return (
-    <div className="bg-gradient-to-br from-slate-900/90 to-purple-900/30 backdrop-blur-xl rounded-2xl overflow-hidden border border-purple-500/20 shadow-2xl shadow-purple-500/10" style={{ height: '600px' }}>
+    <div className="bg-white/90 backdrop-blur-xl border border-gray-200/50 rounded-2xl shadow-2xl overflow-hidden" style={{ height: '600px' }}>
       <ForceGraph3D
         ref={fgRef}
         graphData={graphData}

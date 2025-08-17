@@ -74,17 +74,17 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-950 via-purple-950 to-slate-900">
+    <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-purple-50">
       <Toaster position="top-right" />
       
-      <header className="bg-gradient-to-r from-purple-900/40 to-pink-900/40 backdrop-blur-xl border-b border-purple-500/20 shadow-2xl">
-        <div className="container mx-auto px-4 py-5">
+      <header className="bg-white/80 backdrop-blur-lg border-b border-gray-200/50 shadow-lg">
+        <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-4">
-              <h1 className="text-4xl font-bold bg-gradient-to-r from-purple-400 via-pink-400 to-cyan-400 bg-clip-text text-transparent">
-                Codebase Time Machine
+              <h1 className="text-3xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
+                🚀 Codebase Time Machine
               </h1>
-              <span className="text-sm text-purple-300">
+              <span className="text-sm text-gray-600 font-medium">
                 Navigate through code evolution
               </span>
             </div>
@@ -93,33 +93,33 @@ function App() {
               <div className="flex space-x-2">
                 <button
                   onClick={() => setActiveView('graph')}
-                  className={`px-5 py-2.5 rounded-xl font-medium transition-all transform hover:scale-105 ${
+                  className={`px-4 py-2 text-sm font-medium transition-all rounded-lg ${
                     activeView === 'graph'
-                      ? 'bg-gradient-to-r from-purple-500 to-pink-500 text-white shadow-lg shadow-purple-500/25'
-                      : 'bg-white/10 text-purple-200 hover:bg-white/20 border border-purple-500/30'
+                      ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-lg'
+                      : 'bg-white text-gray-700 hover:bg-gray-50 border border-gray-200'
                   }`}
                 >
-                  🌐 3D Graph
+                  3D Graph
                 </button>
                 <button
                   onClick={() => setActiveView('timeline')}
-                  className={`px-5 py-2.5 rounded-xl font-medium transition-all transform hover:scale-105 ${
+                  className={`px-4 py-2 text-sm font-medium transition-all rounded-lg ${
                     activeView === 'timeline'
-                      ? 'bg-gradient-to-r from-purple-500 to-pink-500 text-white shadow-lg shadow-purple-500/25'
-                      : 'bg-white/10 text-purple-200 hover:bg-white/20 border border-purple-500/30'
+                      ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-lg'
+                      : 'bg-white text-gray-700 hover:bg-gray-50 border border-gray-200'
                   }`}
                 >
-                  ⏱️ Timeline
+                  Timeline
                 </button>
                 <button
                   onClick={() => setActiveView('insights')}
-                  className={`px-5 py-2.5 rounded-xl font-medium transition-all transform hover:scale-105 ${
+                  className={`px-4 py-2 text-sm font-medium transition-all rounded-lg ${
                     activeView === 'insights'
-                      ? 'bg-gradient-to-r from-purple-500 to-pink-500 text-white shadow-lg shadow-purple-500/25'
-                      : 'bg-white/10 text-purple-200 hover:bg-white/20 border border-purple-500/30'
+                      ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-lg'
+                      : 'bg-white text-gray-700 hover:bg-gray-50 border border-gray-200'
                   }`}
                 >
-                  💡 Insights
+                  Insights
                 </button>
               </div>
             )}

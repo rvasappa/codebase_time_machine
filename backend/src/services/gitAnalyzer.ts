@@ -55,10 +55,15 @@ export class GitAnalyzer {
       if (exists) {
         logger.info(`Repository already exists at ${this.repoPath}, pulling latest changes`);
         this.git = simpleGit(this.repoPath);
-        await this.git.pull();
+        try {
+          await this.git.fetch();
+          await this.git.pull();
+        } catch (pullError) {
+          logger.warn('Could not pull latest changes, using existing repository:', pullError);
+        }
       } else {
         logger.info(`Cloning repository from ${repoUrl}`);
-        await this.git.clone(repoUrl, this.repoPath, ['--depth', '0']);
+        await this.git.clone(repoUrl, this.repoPath);
         this.git = simpleGit(this.repoPath);
       }
       
@@ -114,8 +119,6 @@ export class GitAnalyzer {
   ): Promise<CommitInfo[]> {
     try {
       const options = [
-        '--stat',
-        '--numstat',
         `--skip=${skip}`,
         `--max-count=${limit}`,
       ];
@@ -170,7 +173,7 @@ export class GitAnalyzer {
 
   async getCommitDetails(commitHash: string): Promise<CommitInfo> {
     try {
-      const log = await this.git.log(['-1', '--stat', commitHash]);
+      const log = await this.git.log(['-1', commitHash]);
       const commit = log.latest;
       
       if (!commit) {
@@ -219,7 +222,6 @@ export class GitAnalyzer {
       const log = await this.git.log([
         '--follow',
         `--max-count=${limit}`,
-        '--stat',
         '--',
         filePath,
       ]);

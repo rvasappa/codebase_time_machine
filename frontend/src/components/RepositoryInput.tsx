@@ -17,14 +17,14 @@ export const RepositoryInput: React.FC<Props> = ({ onSubmit, loading }) => {
   };
 
   return (
-    <div className="bg-gradient-to-br from-purple-900/30 to-pink-900/30 backdrop-blur-xl rounded-3xl p-10 shadow-2xl border border-purple-500/20">
-      <h2 className="text-3xl font-bold bg-gradient-to-r from-white to-purple-200 bg-clip-text text-transparent mb-8">
-        🚀 Analyze a Repository
+    <div className="bg-white/90 backdrop-blur-xl border border-gray-200/50 rounded-2xl p-8 shadow-2xl">
+      <h2 className="text-2xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent mb-6">
+        Analyze a Repository
       </h2>
       
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label htmlFor="url" className="block text-sm font-semibold text-purple-200 mb-2">
+          <label htmlFor="url" className="block text-sm font-medium text-gray-700 mb-2">
             Repository URL
           </label>
           <input
@@ -33,14 +33,14 @@ export const RepositoryInput: React.FC<Props> = ({ onSubmit, loading }) => {
             value={url}
             onChange={(e) => setUrl(e.target.value)}
             placeholder="https://github.com/user/repo.git"
-            className="w-full px-5 py-4 bg-black/30 border-2 border-purple-500/30 rounded-xl text-white placeholder-purple-300/50 focus:outline-none focus:ring-2 focus:ring-purple-400 focus:border-purple-400 transition-all"
+            className="w-full px-4 py-3 bg-white/80 border border-gray-300 text-gray-900 placeholder-gray-400 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all rounded-lg shadow-sm"
             required
             disabled={loading}
           />
         </div>
         
         <div>
-          <label htmlFor="branch" className="block text-sm font-semibold text-purple-200 mb-2">
+          <label htmlFor="branch" className="block text-sm font-medium text-gray-700 mb-2">
             Branch (optional)
           </label>
           <input
@@ -49,7 +49,7 @@ export const RepositoryInput: React.FC<Props> = ({ onSubmit, loading }) => {
             value={branch}
             onChange={(e) => setBranch(e.target.value)}
             placeholder="main"
-            className="w-full px-5 py-4 bg-black/30 border-2 border-purple-500/30 rounded-xl text-white placeholder-purple-300/50 focus:outline-none focus:ring-2 focus:ring-purple-400 focus:border-purple-400 transition-all"
+            className="w-full px-4 py-3 bg-white/80 border border-gray-300 text-gray-900 placeholder-gray-400 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all rounded-lg shadow-sm"
             disabled={loading}
           />
         </div>
@@ -57,8 +57,7 @@ export const RepositoryInput: React.FC<Props> = ({ onSubmit, loading }) => {
         <button
           type="submit"
           disabled={loading}
-          className="w-full py-4 px-6 bg-gradient-to-r from-purple-600 via-pink-600 to-purple-600 bg-size-200 bg-pos-0 hover:bg-pos-100 text-white font-bold text-lg rounded-xl shadow-2xl shadow-purple-500/30 hover:shadow-purple-500/50 focus:outline-none focus:ring-4 focus:ring-purple-500/50 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-500 transform hover:scale-[1.02]"
-          style={{ backgroundSize: '200% 100%', backgroundPosition: '0% 50%', transition: 'all 0.5s' }}
+          className="w-full py-3 px-6 bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-semibold hover:from-indigo-700 hover:to-purple-700 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-all rounded-lg shadow-lg transform hover:scale-[1.02]"
         >
           {loading ? (
             <span className="flex items-center justify-center">
@@ -69,31 +68,31 @@ export const RepositoryInput: React.FC<Props> = ({ onSubmit, loading }) => {
               Analyzing Repository...
             </span>
           ) : (
-            '✨ Start Time Travel'
+            'Start Analysis'
           )}
         </button>
       </form>
       
-      <div className="relative mt-6">
+      <div className="relative mt-4">
         <div className="absolute inset-0 flex items-center">
-          <div className="w-full border-t border-purple-500/20"></div>
+          <div className="w-full border-t border-gray-200"></div>
         </div>
         <div className="relative flex justify-center text-sm">
-          <span className="px-4 bg-transparent text-purple-300">or</span>
+          <span className="px-4 bg-white text-gray-500">or</span>
         </div>
       </div>
       
       <button
         onClick={() => onSubmit('demo://sample-repo', 'main')}
-        className="w-full mt-6 py-3 px-6 bg-gradient-to-r from-cyan-600 to-purple-600 text-white font-bold rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-[1.02]"
+        className="w-full mt-4 py-3 px-6 bg-white border-2 border-dashed border-gray-300 text-gray-700 hover:border-indigo-400 hover:bg-indigo-50 transition-all rounded-lg font-medium"
         disabled={loading}
       >
-        🎮 Try Demo Repository
+        Try Demo Repository
       </button>
       
-      <div className="mt-8 p-5 bg-gradient-to-r from-purple-900/20 to-pink-900/20 rounded-xl border border-purple-500/20">
-        <p className="text-sm text-purple-200">
-          <strong className="text-purple-300">💡 Tip:</strong> Enter any public Git repository URL to explore its evolution through time.
+      <div className="mt-6 p-4 bg-gradient-to-r from-indigo-50 to-purple-50 border border-indigo-200 rounded-xl">
+        <p className="text-sm text-indigo-700">
+          <strong className="text-indigo-900">💡 Tip:</strong> Enter any public Git repository URL to explore its evolution through time.
           The analysis will build a semantic understanding of code changes and architectural decisions.
         </p>
       </div>

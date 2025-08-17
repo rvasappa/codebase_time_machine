@@ -36,7 +36,12 @@ router.post('/clone', async (req: Request, res: Response, next: NextFunction) =>
     const repoPath = await gitAnalyzer.cloneRepository(url, branch);
     const repoInfo = await gitAnalyzer.getRepositoryInfo(url);
     
-    await graphService.createRepository(url, repoInfo.name);
+    // Try to create in Neo4j but don't fail if it doesn't work
+    try {
+      await graphService.createRepository(url, repoInfo.name);
+    } catch (error) {
+      logger.warn('Could not create repository in Neo4j, continuing without graph features')
+    }
     
     repository.name = repoInfo.name;
     repository.defaultBranch = repoInfo.branch;
